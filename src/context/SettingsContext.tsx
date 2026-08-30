@@ -10,8 +10,11 @@ interface SettingsContextValue {
   setSoundEnabled: (enabled: boolean) => void;
   setHapticEnabled: (enabled: boolean) => void;
   setLanguage: (language: AppSettings['language']) => void;
+  setThemeMode: (mode: AppSettings['themeMode']) => void;
   setLastDiceCount: (count: number) => void;
   setLastCoinCount: (count: number) => void;
+  setLastWheelItems: (items: string[]) => void;
+  setLastGlobeConfig: (config: { min: number; max: number; count: number }) => void;
   t: (key: TranslationKey) => string;
 }
 
@@ -51,8 +54,11 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
         update({ hapticEnabled: enabled });
       },
       setLanguage: (language) => update({ language }),
+      setThemeMode: (mode) => update({ themeMode: mode }),
       setLastDiceCount: (count) => update({ lastDiceCount: count }),
       setLastCoinCount: (count) => update({ lastCoinCount: count }),
+      setLastWheelItems: (items) => update({ lastWheelItems: items }),
+      setLastGlobeConfig: ({ min, max, count }) => update({ lastGlobeMin: min, lastGlobeMax: max, lastGlobeCount: count }),
       t: (key) => translations[settings.language][key] ?? translations.tr[key],
     }),
     [settings, loaded],

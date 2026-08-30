@@ -21,6 +21,8 @@ function NavigationStack() {
         <Stack.Screen name="index" />
         <Stack.Screen name="dice" />
         <Stack.Screen name="coin" />
+        <Stack.Screen name="wheel" />
+        <Stack.Screen name="globe" />
         <Stack.Screen name="settings" />
       </Stack>
     </>

@@ -18,17 +18,22 @@ function MenuItem({ icon, title, description, disabled, onPress }: MenuItemProps
   const theme = useTheme();
 
   return (
-    <Card onPress={onPress} disabled={disabled} style={{ marginBottom: theme.spacing.md }}>
-      <View style={styles.menuItemRow}>
-        <Image source={icon} style={styles.icon} resizeMode="contain" />
-        <View style={styles.menuItemText}>
-          <Text style={{ color: theme.colors.text, fontSize: theme.typography.sizes.lg, fontWeight: theme.typography.weights.semibold }}>
-            {title}
-          </Text>
-          <Text style={{ color: theme.colors.textMuted, fontSize: theme.typography.sizes.sm, marginTop: 2 }}>{description}</Text>
-        </View>
-      </View>
-    </Card>
+    <View style={[styles.gridItem, { marginBottom: theme.spacing.md }]}>
+      <Card onPress={onPress} disabled={disabled} style={[styles.gridCard, { padding: theme.spacing.md }]}>
+        <Image source={icon} style={styles.gridIcon} resizeMode="contain" />
+        <Text
+          style={{ color: theme.colors.text, fontSize: theme.typography.sizes.md, fontWeight: theme.typography.weights.semibold, textAlign: 'center' }}
+        >
+          {title}
+        </Text>
+        <Text
+          style={{ color: theme.colors.textMuted, fontSize: theme.typography.sizes.xs, textAlign: 'center', marginTop: 4 }}
+          numberOfLines={2}
+        >
+          {description}
+        </Text>
+      </Card>
+    </View>
   );
 }
 
@@ -48,11 +53,11 @@ export default function MenuScreen() {
         </Pressable>
       </View>
 
-      <View style={{ marginTop: theme.spacing.xl }}>
+      <View style={[styles.grid, { marginTop: theme.spacing.xl }]}>
         <MenuItem icon={require('../assets/icons/dice.png')} title={t('menu_dice')} description={t('menu_dice_desc')} onPress={() => router.push('/dice')} />
         <MenuItem icon={require('../assets/icons/coin.png')} title={t('menu_coin')} description={t('menu_coin_desc')} onPress={() => router.push('/coin')} />
-        <MenuItem icon={require('../assets/icons/wheel.png')} title={t('menu_wheel')} description={t('menu_soon')} disabled />
-        <MenuItem icon={require('../assets/icons/globe.png')} title={t('menu_globe')} description={t('menu_soon')} disabled />
+        <MenuItem icon={require('../assets/icons/wheel.png')} title={t('menu_wheel')} description={t('menu_wheel_desc')} onPress={() => router.push('/wheel')} />
+        <MenuItem icon={require('../assets/icons/globe.png')} title={t('menu_globe')} description={t('menu_globe_desc')} onPress={() => router.push('/globe')} />
       </View>
     </ScreenContainer>
   );
@@ -64,16 +69,22 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     justifyContent: 'space-between',
   },
-  menuItemRow: {
+  grid: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+  },
+  gridItem: {
+    width: '48%',
+  },
+  gridCard: {
     alignItems: 'center',
+    minHeight: 132,
+    justifyContent: 'center',
   },
-  icon: {
-    width: 40,
-    height: 40,
-    marginRight: 16,
-  },
-  menuItemText: {
-    flex: 1,
+  gridIcon: {
+    width: 36,
+    height: 36,
+    marginBottom: 8,
   },
 });
