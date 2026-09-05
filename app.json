@@ -19,7 +19,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.randomizer.app"
+      "package": "com.muratgulen.randomizer"
     },
     "web": {
       "favicon": "./assets/favicon.png"
