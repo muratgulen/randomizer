@@ -19,7 +19,7 @@ export interface AppSettings {
 export const DEFAULT_SETTINGS: AppSettings = {
   soundEnabled: true,
   hapticEnabled: true,
-  language: 'tr',
+  language: 'en',
   themeMode: 'system',
   lastDiceCount: 1,
   lastCoinCount: 1,

@@ -63,6 +63,8 @@ export const translations = {
     settings_language_en: 'İngilizce',
     settings_about: 'Hakkında',
     settings_version: 'Sürüm',
+    settings_about_text: 'Randomizer henüz yeni bir uygulama. Zar, yazı tura, çark ve küre ile başlıyoruz; önümüzdeki güncellemelerde yeni özellikler ve rastgele seçim türleri eklemeye devam edeceğiz.',
+    settings_privacy_policy: 'Gizlilik Politikası',
 
     back: 'Geri',
   },
@@ -128,6 +130,8 @@ export const translations = {
     settings_language_en: 'English',
     settings_about: 'About',
     settings_version: 'Version',
+    settings_about_text: "Randomizer is a brand new app. We're starting with dice, coin flip, wheel, and globe — more features and randomizer types are on the way in future updates.",
+    settings_privacy_policy: 'Privacy Policy',
 
     back: 'Back',
   },

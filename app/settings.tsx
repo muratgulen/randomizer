@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
 import { ScreenContainer } from '../src/components/ScreenContainer';
@@ -7,6 +7,8 @@ import { Card } from '../src/components/Card';
 import { useTheme } from '../src/theme/ThemeContext';
 import { useSettings } from '../src/context/SettingsContext';
 import { Language, ThemeMode } from '../src/lib/storage';
+
+const PRIVACY_POLICY_URL = 'https://muratgulen.github.io/randomizer/privacy-policy.html';
 
 function SettingsRow({ label, right }: { label: string; right: React.ReactNode }) {
   const theme = useTheme();
@@ -129,6 +131,14 @@ export default function SettingsScreen() {
             </Text>
           }
         />
+        <Text style={{ color: theme.colors.textMuted, marginTop: theme.spacing.sm, lineHeight: 20 }}>
+          {t('settings_about_text')}
+        </Text>
+        <Pressable onPress={() => Linking.openURL(PRIVACY_POLICY_URL)} style={{ marginTop: theme.spacing.md }}>
+          <Text style={{ color: theme.colors.primary, fontWeight: theme.typography.weights.semibold }}>
+            {t('settings_privacy_policy')}
+          </Text>
+        </Pressable>
       </Card>
     </ScreenContainer>
   );
