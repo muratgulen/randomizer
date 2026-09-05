@@ -14,7 +14,7 @@ export function ScreenContainer({ children, style, centered, scroll }: ScreenCon
   const theme = useTheme();
 
   return (
-    <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.colors.background }]} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.colors.background }]} edges={['top', 'left', 'right', 'bottom']}>
       {scroll ? (
         <ScrollView
           style={styles.content}
