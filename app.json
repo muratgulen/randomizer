@@ -21,7 +21,8 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.muratgulen.randomizer",
       "blockedPermissions": [
-        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
