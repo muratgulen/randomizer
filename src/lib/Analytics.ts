@@ -16,9 +16,11 @@ function ensureAnalytics() {
     const { getApp } = require('@react-native-firebase/app');
     mod = require('@react-native-firebase/analytics');
     instance = mod!.getAnalytics(getApp());
+    console.warn('[Analytics] initialized ok');
     return { mod: mod!, instance };
-  } catch {
+  } catch (e) {
     unavailable = true;
+    console.warn('[Analytics] init failed', e);
     return null;
   }
 }
@@ -26,11 +28,17 @@ function ensureAnalytics() {
 export const Analytics = {
   logEvent(name: string, params?: EventParams) {
     const ref = ensureAnalytics();
-    if (!ref) return;
+    if (!ref) {
+      console.warn('[Analytics] logEvent skipped, no ref', name);
+      return;
+    }
     try {
-      ref.mod.logEvent(ref.instance, name, params);
-    } catch {
-      // analytics failures should never break the app
+      const result = ref.mod.logEvent(ref.instance, name, params);
+      Promise.resolve(result)
+        .then(() => console.warn('[Analytics] logEvent ok', name))
+        .catch((e) => console.warn('[Analytics] logEvent rejected', name, e));
+    } catch (e) {
+      console.warn('[Analytics] logEvent threw', name, e);
     }
   },
   logScreenView(screenName: string) {
@@ -39,9 +47,9 @@ export const Analytics = {
     try {
       Promise.resolve(
         ref.mod.logScreenView(ref.instance, { screen_name: screenName, screen_class: screenName })
-      ).catch(() => {});
-    } catch {
-      // analytics failures should never break the app
+      ).catch((e) => console.warn('[Analytics] logScreenView rejected', screenName, e));
+    } catch (e) {
+      console.warn('[Analytics] logScreenView threw', screenName, e);
     }
   },
 };
