@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Image, ImageSourcePropType, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { ScreenContainer } from '../src/components/ScreenContainer';
 import { Card } from '../src/components/Card';
 import { useTheme } from '../src/theme/ThemeContext';
 import { useSettings } from '../src/context/SettingsContext';
+import { Analytics } from '../src/lib/Analytics';
 
 interface MenuItemProps {
   icon: ImageSourcePropType;
@@ -37,9 +38,18 @@ function MenuItem({ icon, title, description, disabled, onPress }: MenuItemProps
   );
 }
 
+function selectMode(mode: string, path: '/dice' | '/coin' | '/wheel' | '/globe') {
+  Analytics.logEvent('mode_selected', { mode });
+  router.push(path);
+}
+
 export default function MenuScreen() {
   const theme = useTheme();
   const { t } = useSettings();
+
+  useEffect(() => {
+    Analytics.logScreenView('Home');
+  }, []);
 
   return (
     <ScreenContainer>
@@ -54,10 +64,10 @@ export default function MenuScreen() {
       </View>
 
       <View style={[styles.grid, { marginTop: theme.spacing.xl }]}>
-        <MenuItem icon={require('../assets/icons/dice.png')} title={t('menu_dice')} description={t('menu_dice_desc')} onPress={() => router.push('/dice')} />
-        <MenuItem icon={require('../assets/icons/coin.png')} title={t('menu_coin')} description={t('menu_coin_desc')} onPress={() => router.push('/coin')} />
-        <MenuItem icon={require('../assets/icons/wheel.png')} title={t('menu_wheel')} description={t('menu_wheel_desc')} onPress={() => router.push('/wheel')} />
-        <MenuItem icon={require('../assets/icons/globe.png')} title={t('menu_globe')} description={t('menu_globe_desc')} onPress={() => router.push('/globe')} />
+        <MenuItem icon={require('../assets/icons/dice.png')} title={t('menu_dice')} description={t('menu_dice_desc')} onPress={() => selectMode('dice', '/dice')} />
+        <MenuItem icon={require('../assets/icons/coin.png')} title={t('menu_coin')} description={t('menu_coin_desc')} onPress={() => selectMode('coin', '/coin')} />
+        <MenuItem icon={require('../assets/icons/wheel.png')} title={t('menu_wheel')} description={t('menu_wheel_desc')} onPress={() => selectMode('wheel', '/wheel')} />
+        <MenuItem icon={require('../assets/icons/globe.png')} title={t('menu_globe')} description={t('menu_globe_desc')} onPress={() => selectMode('globe', '/globe')} />
       </View>
     </ScreenContainer>
   );

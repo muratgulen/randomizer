@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "573172753907",
+    "project_id": "randomizer-61a3c",
+    "storage_bucket": "randomizer-61a3c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:573172753907:android:694ed17d26717fd4b2de86",
+        "android_client_info": {
+          "package_name": "com.muratgulen.randomizer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAREBooLSwwxWgTB2D1QOfhxODZMQ2JBLg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

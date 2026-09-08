@@ -9,6 +9,7 @@ import { Wheel } from './Wheel';
 import { useTheme } from '../../theme/ThemeContext';
 import { useSettings } from '../../context/SettingsContext';
 import { HapticManager } from '../../lib/HapticManager';
+import { Analytics } from '../../lib/Analytics';
 
 const SPIN_DURATION = 3400;
 const MIN_ITEMS = 2;
@@ -32,6 +33,10 @@ export function WheelScreen() {
   const [winnerIndex, setWinnerIndex] = useState<number | null>(null);
   const rotation = useSharedValue(0);
   const initialized = useRef(false);
+
+  useEffect(() => {
+    Analytics.logScreenView('Wheel');
+  }, []);
 
   useEffect(() => {
     if (loaded && !initialized.current) {
@@ -87,6 +92,7 @@ export function WheelScreen() {
     setPhase('result');
     setWinnerIndex(winner);
     HapticManager.success();
+    Analytics.logEvent('wheel_spin', { item_count: trimmedItems.length });
   }
 
   return (

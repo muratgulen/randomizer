@@ -11,6 +11,7 @@ import { useSettings } from '../../context/SettingsContext';
 import { useRandomAnimation } from '../../hooks/useRandomAnimation';
 import { SoundManager } from '../../lib/SoundManager';
 import { HapticManager } from '../../lib/HapticManager';
+import { Analytics } from '../../lib/Analytics';
 
 const ROLL_DURATION = 700;
 
@@ -23,6 +24,10 @@ export function DiceScreen() {
   const { settings, loaded, setLastDiceCount, t } = useSettings();
   const [diceCount, setDiceCount] = useState(settings.lastDiceCount);
   const initialized = useRef(false);
+
+  useEffect(() => {
+    Analytics.logScreenView('Dice');
+  }, []);
 
   useEffect(() => {
     if (loaded && !initialized.current) {
@@ -40,6 +45,7 @@ export function DiceScreen() {
     },
     onResult: () => {
       HapticManager.trigger('medium');
+      Analytics.logEvent('dice_roll', { count: diceCount });
     },
   });
 

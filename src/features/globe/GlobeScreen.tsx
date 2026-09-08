@@ -9,6 +9,7 @@ import { useTheme } from '../../theme/ThemeContext';
 import { useSettings } from '../../context/SettingsContext';
 import { useRandomAnimation } from '../../hooks/useRandomAnimation';
 import { HapticManager } from '../../lib/HapticManager';
+import { Analytics } from '../../lib/Analytics';
 
 const DRAW_DURATION = 1000;
 const MAX_COUNT = 50;
@@ -60,6 +61,10 @@ export function GlobeScreen() {
 
   const isValid = min !== null && max !== null && count !== null && max > min && count >= 1 && count <= rangeSize && count <= MAX_COUNT;
 
+  useEffect(() => {
+    Analytics.logScreenView('Globe');
+  }, []);
+
   const { phase, result, isAnimating, trigger, reset } = useRandomAnimation<number[]>({
     duration: DRAW_DURATION,
     generate: () => drawUniqueNumbers(min as number, max as number, count as number),
@@ -68,6 +73,7 @@ export function GlobeScreen() {
     },
     onResult: () => {
       HapticManager.success();
+      Analytics.logEvent('numbers_drawn', { count: count ?? 0, range_size: rangeSize });
     },
   });
 

@@ -11,6 +11,7 @@ import { useSettings } from '../../context/SettingsContext';
 import { useRandomAnimation } from '../../hooks/useRandomAnimation';
 import { SoundManager } from '../../lib/SoundManager';
 import { HapticManager } from '../../lib/HapticManager';
+import { Analytics } from '../../lib/Analytics';
 
 const FLIP_DURATION = 900;
 
@@ -23,6 +24,10 @@ export function CoinScreen() {
   const { settings, loaded, setLastCoinCount, t } = useSettings();
   const [coinCount, setCoinCount] = useState(settings.lastCoinCount);
   const initialized = useRef(false);
+
+  useEffect(() => {
+    Analytics.logScreenView('Coin');
+  }, []);
 
   useEffect(() => {
     if (loaded && !initialized.current) {
@@ -40,6 +45,7 @@ export function CoinScreen() {
     },
     onResult: () => {
       HapticManager.trigger('medium');
+      Analytics.logEvent('coin_flip', { count: coinCount });
     },
   });
 
