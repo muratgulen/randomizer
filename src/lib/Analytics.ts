@@ -1,31 +1,47 @@
 import { Platform } from 'react-native';
+import type * as AnalyticsModuleType from '@react-native-firebase/analytics';
 
 type EventParams = Record<string, string | number | boolean>;
 
-let analyticsInstance: any = null;
-let analyticsUnavailable = false;
+let mod: typeof AnalyticsModuleType | null = null;
+let instance: ReturnType<typeof AnalyticsModuleType.getAnalytics> | null = null;
+let unavailable = false;
 
-function getInstance() {
-  if (analyticsUnavailable || Platform.OS === 'web') return null;
-  if (analyticsInstance) return analyticsInstance;
+function ensureAnalytics() {
+  if (unavailable || Platform.OS === 'web') return null;
+  if (mod && instance) return { mod, instance };
   try {
-    // Lazy require: native module is absent until google-services.json is
-    // configured and the app is rebuilt with a dev client / EAS build.
-    analyticsInstance = require('@react-native-firebase/analytics').default();
-    return analyticsInstance;
+    // Lazy require: keeps the native module out of the web bundle graph and
+    // avoids crashing before the dev client / EAS build actually has it.
+    const { getApp } = require('@react-native-firebase/app');
+    mod = require('@react-native-firebase/analytics');
+    instance = mod!.getAnalytics(getApp());
+    return { mod: mod!, instance };
   } catch {
-    analyticsUnavailable = true;
+    unavailable = true;
     return null;
   }
 }
 
 export const Analytics = {
   logEvent(name: string, params?: EventParams) {
-    getInstance()?.logEvent(name, params).catch(() => {});
+    const ref = ensureAnalytics();
+    if (!ref) return;
+    try {
+      ref.mod.logEvent(ref.instance, name, params);
+    } catch {
+      // analytics failures should never break the app
+    }
   },
   logScreenView(screenName: string) {
-    getInstance()
-      ?.logScreenView({ screen_name: screenName, screen_class: screenName })
-      .catch(() => {});
+    const ref = ensureAnalytics();
+    if (!ref) return;
+    try {
+      Promise.resolve(
+        ref.mod.logScreenView(ref.instance, { screen_name: screenName, screen_class: screenName })
+      ).catch(() => {});
+    } catch {
+      // analytics failures should never break the app
+    }
   },
 };
