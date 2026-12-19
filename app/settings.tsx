@@ -8,7 +8,7 @@ import { useTheme } from '../src/theme/ThemeContext';
 import { useSettings } from '../src/context/SettingsContext';
 import { Language, ThemeMode } from '../src/lib/storage';
 
-const PRIVACY_POLICY_URL = 'https://muratgulen.github.io/randomizer/privacy-policy.html';
+const PRIVACY_POLICY_URL = 'https://evla.studio/randomizer/privacy/';
 
 function SettingsRow({ label, right }: { label: string; right: React.ReactNode }) {
   const theme = useTheme();
